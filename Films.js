@@ -5,7 +5,7 @@ import SwipeableItem from "./SwipeableItem";
 
 const FILMS_API = "https://www.swapi.tech/api/films";
 
-const SCREEN_IMAGE_URI = "https://logos-world.net/wp-content/uploads/2020/04/star-wars-logo.png";
+const SCREEN_IMAGE_URI = "https://logos-world.net/wp-content/uploads/2020/11/Star-Wars-Logo.png";
 
 export default function Films({ navigation }) {
   const [films, setFilms] = useState([]);

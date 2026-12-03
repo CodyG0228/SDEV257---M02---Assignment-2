@@ -5,7 +5,7 @@ import SwipeableItem from "./SwipeableItem";
 
 const PLANETS_API = "https://www.swapi.tech/api/planets";
 
-const SCREEN_IMAGE_URI = "https://logos-world.net/wp-content/uploads/2020/04/star-wars-logo.png";
+const SCREEN_IMAGE_URI = "https://logos-world.net/wp-content/uploads/2020/11/Star-Wars-Logo.png";
 
 export default function Planets({ navigation }) {
   const [planets, setPlanets] = useState([]);
