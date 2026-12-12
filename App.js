@@ -8,6 +8,7 @@ import Settings from "./Settings";
 import Planets from "./Planets";
 import Films from "./Films";
 import Spaceships from "./Spaceships";
+import PlanetDetail from "./PlanetDetail";
 import styles from "./styles";
 
 const Stack = createNativeStackNavigator();
@@ -31,6 +32,7 @@ export default function App() {
         <Stack.Screen name="Planets" component={Planets} />
         <Stack.Screen name="Films" component={Films} />
         <Stack.Screen name="Spaceships" component={Spaceships} />
+        <Stack.Screen name="PlanetDetail" component={PlanetDetail} />
       </Stack.Navigator>
     </NavigationContainer>
   );

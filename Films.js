@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, Button, StatusBar, ScrollView, Modal, Animated, Image } from "react-native";
+import { View, Text, Button, StatusBar, ScrollView, Modal, Animated, TextInput } from "react-native";
 import styles from "./styles";
 import SwipeableItem from "./SwipeableItem";
+import LazyImage from "./LazyImage";
 
 const FILMS_API = "https://www.swapi.tech/api/films";
 
@@ -11,6 +12,7 @@ export default function Films({ navigation }) {
   const [films, setFilms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
   const [modalVisible, setModalVisible] = useState(false);
   const [modalText, setModalText] = useState("");
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -43,17 +45,22 @@ export default function Films({ navigation }) {
           ? data.results
           : [];
 
-      const filmTitles = resultsArray.map(
-        (film) => film?.properties?.title ?? film?.title ?? "Untitled"
+      setFilms(
+        resultsArray.map((film) => ({
+          id: film.id,
+          title: film?.properties?.title ?? film?.title ?? "Untitled",
+        }))
       );
-
-      setFilms(filmTitles);
     } catch (e) {
       setError("Couldn't fetch movies from SWAPI");
     } finally {
       setLoading(false);
     }
   };
+
+  const filteredFilms = films.filter((film) =>
+    film.title.toLowerCase().includes(search.trim().toLowerCase())
+  );
 
   const openModal = (text) => {
     setModalText(text);
@@ -62,27 +69,35 @@ export default function Films({ navigation }) {
 
   const closeModal = () => setModalVisible(false);
 
-  const renderItem = (item) => (
-    <SwipeableItem key={item} onSwipe={() => openModal(item)} style={styles.swipeItem}>
-      <Text style={styles.itemText}>{item}</Text>
+  const renderItem = (film) => (
+    <SwipeableItem key={film.id} onSwipeRight={() => openModal(film.title)} style={styles.swipeItem}>
+      <Text style={styles.itemText}>{film.title}</Text>
     </SwipeableItem>
   );
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
-      <Image source={{ uri: SCREEN_IMAGE_URI }} style={styles.screenImage} onError={() => {}} />
+      <LazyImage source={{ uri: SCREEN_IMAGE_URI }} style={styles.screenImage} onError={() => {}} />
       {loading ? (
         <Text>Returning (pun) Films</Text>
       ) : error ? (
         <Text>Ran into an issue: {error}</Text>
       ) : (
         <>
+          <View style={styles.searchContainer}>
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search films..."
+              value={search}
+              onChangeText={setSearch}
+            />
+          </View>
           <Animated.View style={[styles.headerWrapper, { opacity: fadeAnim }]}>
             <Text style={styles.header}>Star Wars Movies</Text>
           </Animated.View>
           <ScrollView contentContainerStyle={styles.listContainer}>
-            {films.map(renderItem)}
+            {filteredFilms.map(renderItem)}
           </ScrollView>
           <Button title="Home" onPress={() => navigation.navigate("Home")} />
         </>

@@ -93,4 +93,46 @@ export default StyleSheet.create({
     textAlign: "center",
     marginBottom: 18,
   },
+  detailContainer: {
+    flex: 1,
+    width: "100%",
+  },
+  detailName: {
+    fontSize: 30,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 12,
+  },
+  description: {
+    width: "92%",
+    alignSelf: "center",
+    textAlign: "left",
+    fontSize: 15,
+    lineHeight: 22,
+    marginBottom: 20,
+  },
+  statGrid: {
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: 12,
+    width: "100%",
+    paddingHorizontal: 16,
+    paddingBottom: 30,
+  },
+  statCard: {
+    width: "48%",
+    backgroundColor: "#f5f5f5",
+    borderRadius: 10,
+    padding: 12,
+    alignItems: "flex-start",
+  },
+  statLabel: {
+    fontSize: 12,
+    color: "#777",
+    marginBottom: 4,
+  },
+  statValue: {
+    fontSize: 16,
+    fontWeight: "bold",
+  },
 });

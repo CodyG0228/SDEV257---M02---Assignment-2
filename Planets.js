@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, Button, StatusBar, ScrollView, Modal, Animated, Image } from "react-native";
+import { View, Text, Button, StatusBar, ScrollView, Modal, Animated, TextInput } from "react-native";
 import styles from "./styles";
 import SwipeableItem from "./SwipeableItem";
+import LazyImage from "./LazyImage";
 
 const PLANETS_API = "https://www.swapi.tech/api/planets";
 
@@ -11,6 +12,7 @@ export default function Planets({ navigation }) {
   const [planets, setPlanets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
   const [modalVisible, setModalVisible] = useState(false);
   const [modalText, setModalText] = useState("");
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -36,13 +38,17 @@ export default function Planets({ navigation }) {
         throw new Error(`Error with status: ${response.status}`);
       }
       const data = await response.json();
-      setPlanets(data.results.map((planet) => planet.name));
+      setPlanets(data.results);
     } catch (e) {
       setError(e.message);
     } finally {
       setLoading(false);
     }
   };
+
+  const filteredPlanets = planets.filter((planet) =>
+    planet.name.toLowerCase().includes(search.trim().toLowerCase())
+  );
 
   const openModal = (text) => {
     setModalText(text);
@@ -51,27 +57,40 @@ export default function Planets({ navigation }) {
 
   const closeModal = () => setModalVisible(false);
 
-  const renderItem = (item) => (
-    <SwipeableItem key={item} onSwipe={() => openModal(item)} style={styles.swipeItem}>
-      <Text style={styles.itemText}>{item}</Text>
+  const renderItem = (planet) => (
+    <SwipeableItem
+      key={planet.id}
+      onSwipeLeft={() => navigation.navigate("PlanetDetail", { planetId: planet.id })}
+      onSwipeRight={() => openModal(planet.name)}
+      style={styles.swipeItem}
+    >
+      <Text style={styles.itemText}>{planet.name}</Text>
     </SwipeableItem>
   );
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
-      <Image source={{ uri: SCREEN_IMAGE_URI }} style={styles.screenImage} onError={() => {}} />
+      <LazyImage source={{ uri: SCREEN_IMAGE_URI }} style={styles.screenImage} onError={() => {}} />
       {loading ? (
         <Text>Fetching Planets from SWAPI</Text>
       ) : error ? (
         <Text>Error fetching Planets from SWAPI: {error}</Text>
       ) : (
         <>
+          <View style={styles.searchContainer}>
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search planets..."
+              value={search}
+              onChangeText={setSearch}
+            />
+          </View>
           <Animated.View style={[styles.headerWrapper, { opacity: fadeAnim }]}>
             <Text style={styles.header}>Star Wars Planets</Text>
           </Animated.View>
           <ScrollView contentContainerStyle={styles.listContainer}>
-            {planets.map(renderItem)}
+            {filteredPlanets.map(renderItem)}
           </ScrollView>
           <Button title="Home" onPress={() => navigation.navigate("Home")} />
         </>
