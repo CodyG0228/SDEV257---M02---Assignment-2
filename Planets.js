@@ -59,8 +59,8 @@ export default function Planets({ navigation }) {
 
   const renderItem = (planet) => (
     <SwipeableItem
-      key={planet.id}
-      onSwipeLeft={() => navigation.navigate("PlanetDetail", { planetId: planet.id })}
+      key={planet.uid}
+      onSwipeLeft={() => navigation.navigate("PlanetDetail", { planetId: planet.uid })}
       onSwipeRight={() => openModal(planet.name)}
       style={styles.swipeItem}
     >
